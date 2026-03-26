@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Tarkie Design System — CSS Token Architecture ──────────────────────── */
+/* Primitives → Semantic → Component                                         */
+
+@layer base {
+  :root {
+    /* ── Color Primitives ── */
+    --gray-50:  220 14% 96%;
+    --gray-100: 220 13% 91%;
+    --gray-200: 220 11% 83%;
+    --gray-300: 216 10% 72%;
+    --gray-400: 218 9% 57%;
+    --gray-500: 220 8% 42%;
+    --gray-600: 215 13% 32%;
+    --gray-700: 218 17% 22%;
+    --gray-800: 218 23% 16%;
+    --gray-900: 220 27% 10%;
+
+    --blue-50:  213 100% 97%;
+    --blue-100: 213 93% 90%;
+    --blue-500: 217 91% 60%;
+    --blue-600: 221 83% 53%;
+    --blue-700: 224 76% 48%;
+
+    /* ── Semantic Tokens ── */
+    --background:           0 0% 100%;
+    --foreground:           220 27% 10%;
+
+    --card:                 0 0% 100%;
+    --card-foreground:      220 27% 10%;
+
+    --popover:              0 0% 100%;
+    --popover-foreground:   220 27% 10%;
+
+    --primary:              221 83% 53%;
+    --primary-foreground:   0 0% 100%;
+
+    --secondary:            220 14% 96%;
+    --secondary-foreground: 220 27% 10%;
+
+    --muted:                220 14% 96%;
+    --muted-foreground:     220 8% 46%;
+
+    --accent:               213 93% 90%;
+    --accent-foreground:    224 76% 30%;
+
+    --destructive:          0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:               220 11% 90%;
+    --input:                220 11% 90%;
+    --ring:                 221 83% 53%;
+
+    /* ── Layout Tokens ── */
+    --top-bar-h:         40px;
+    --tabs-bar-h:        36px;
+    --filter-bar-h:      40px;
+    --left-nav-w:        255px;
+    --left-nav-w-mini:   48px;
+    --content-max-w:     1440px;
+    --page-x-pad:        24px;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.923rem; /* 12px equivalent at 13px base */
+    line-height: 1.5;
+  }
+
+  /* Focus ring — accessible, consistent */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+@layer base {
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: hsl(var(--border)); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+}
+
+/* ── Component Utilities ─────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Page shell structure */
+  .page-shell {
+    display: grid;
+    grid-template-columns: var(--left-nav-w) 1fr;
+    grid-template-rows: var(--top-bar-h) 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .page-shell-mini {
+    grid-template-columns: var(--left-nav-w-mini) 1fr;
+  }
+
+  /* Top bar */
+  .top-bar {
+    height: var(--top-bar-h);
+    @apply flex items-center px-4 bg-white border-b border-border gap-3 select-none;
+  }
+
+  /* Tabs bar */
+  .tabs-bar {
+    height: var(--tabs-bar-h);
+    @apply flex items-center gap-0 border-b border-border bg-white px-4 select-none;
+  }
+  .tab-item {
+    @apply flex items-center h-full px-4 text-sm font-medium text-muted-foreground
+           border-b-2 border-transparent cursor-pointer transition-colors
+           hover:text-foreground hover:border-border;
+  }
+  .tab-item-active {
+    @apply text-primary border-primary;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    height: var(--filter-bar-h);
+    @apply flex items-center px-4 gap-3 bg-white border-b border-border;
+  }
+
+  /* Status badges */
+  .badge-active       { @apply bg-green-50 text-green-700 border-green-200; }
+  .badge-at-risk      { @apply bg-amber-50 text-amber-700 border-amber-200; }
+  .badge-churned      { @apply bg-red-50 text-red-700 border-red-200; }
+  .badge-onboarding   { @apply bg-blue-50 text-blue-700 border-blue-200; }
+  .badge-prospect     { @apply bg-gray-50 text-gray-600 border-gray-200; }
+
+  .badge-critical     { @apply bg-red-50 text-red-700 border-red-200; }
+  .badge-high         { @apply bg-orange-50 text-orange-700 border-orange-200; }
+  .badge-medium       { @apply bg-yellow-50 text-yellow-700 border-yellow-200; }
+  .badge-low          { @apply bg-gray-50 text-gray-600 border-gray-200; }
+
+  /* Holiday column (Gantt/Calendar) */
+  .col-holiday        { @apply bg-amber-50; }
+  .col-weekend        { @apply bg-gray-100; }
+  .col-weekend .date-num { @apply text-gray-400; }
+
+  /* Kanban columns */
+  .kanban-col { @apply flex flex-col gap-2 min-h-64 p-2 bg-gray-50 rounded-lg; }
+  .kanban-card {
+    @apply bg-white rounded border border-border p-3 cursor-pointer shadow-sm
+           hover:shadow-card-hover transition-shadow text-sm;
+  }
+
+  /* List row */
+  .list-row {
+    @apply flex items-center px-4 h-9 border-b border-border last:border-0
+           hover:bg-gray-50 cursor-pointer transition-colors text-sm;
+  }
+
+  /* Subtask row (Notion-style) */
+  .subtask-row {
+    @apply flex items-center pl-8 h-8 border-b border-border last:border-0
+           hover:bg-gray-50 cursor-pointer transition-colors text-xs text-muted-foreground;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply text-2xs font-semibold uppercase tracking-widest text-muted-foreground
+           px-3 py-2 select-none;
+  }
+}
