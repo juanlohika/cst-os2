@@ -20,6 +20,11 @@ async function bootstrap() {
     },
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    // PDF compressor returns its result details in these headers
+    exposedHeaders: [
+      'Content-Disposition', 'X-Original-Size', 'X-Compressed-Size', 'X-Page-Count',
+      'X-Resized-To-A4', 'X-Kept-Original', 'X-Output-Filename',
+    ],
     credentials: true,
   });
 

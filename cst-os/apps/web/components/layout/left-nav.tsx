@@ -47,6 +47,8 @@ import {
   SlidersHorizontal,
   Settings,
   ChevronRight,
+  Wrench,
+  FileDown,
 } from "lucide-react";
 
 interface NavItem {
@@ -132,6 +134,15 @@ const NAV_HUBS: NavHub[] = [
       { label: "KPI Scorecards",    href: "/performance/kpi",            icon: Trophy },
       { label: "Milestone Tracker", href: "/performance/milestones",     icon: Gauge },
       { label: "Usage & Targets",   href: "/performance/usage-targets",  icon: Target },
+    ],
+  },
+  {
+    id: "tools",
+    label: "Tools",
+    icon: Wrench,
+    basePath: "/tools",
+    items: [
+      { label: "PDF Compressor", href: "/tools/pdf-compressor", icon: FileDown },
     ],
   },
   {

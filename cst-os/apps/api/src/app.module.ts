@@ -24,6 +24,7 @@ import { PipelineModule } from './modules/pipeline/pipeline.module';
 import { WorkforceModule } from './modules/workforce/workforce.module';
 import { KnowledgeBaseModule } from './modules/knowledge-base/knowledge-base.module';
 import { LearningsModule } from './modules/learnings/learnings.module';
+import { PdfToolsModule } from './modules/pdf-tools/pdf-tools.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { RolesGuard } from './modules/auth/guards/roles.guard';
 
@@ -51,6 +52,7 @@ import { RolesGuard } from './modules/auth/guards/roles.guard';
     WorkforceModule,
     KnowledgeBaseModule,
     LearningsModule,
+    PdfToolsModule,
   ],
   controllers: [AppController],
   providers: [
